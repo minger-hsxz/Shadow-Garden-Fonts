@@ -65,7 +65,11 @@ python build.py
 
 ## 资料与致谢
 
-字母对应关系和大写规则参考 [Shadow Expert Files 02 的社区整理](https://www.reddit.com/r/TheEminenceInShadow/comments/1fnhoyo/shadow_expert_files_02_a_language_sheet_and_some/) 与 [kir 的手写对照表](https://forum.gamer.com.tw/Co.php?bsn=48423&sn=428)。感谢社区资料署名的 Oppaikir、Calann、TheYaoiUnicorn，以及参考表所用字体的作者 Wojtest。古代 2、10、11 参考《外典》中「不可逆の懐中時計」的表盘刻度，属于本项目的选字依据。
+我们先从动画画面中独立推导出字母对应关系，并发现现文字用顶横标记大写、连续大写共用一条顶横的规律。随后，我们用 [Shadow Expert Files 02 的社区整理](https://www.reddit.com/r/TheEminenceInShadow/comments/1fnhoyo/shadow_expert_files_02_a_language_sheet_and_some/) 与 [kir 的手写对照表](https://forum.gamer.com.tw/Co.php?bsn=48423&sn=428) 逐项校对了破译结果。
+
+感谢社区资料署名的 Oppaikir、Calann、TheYaoiUnicorn，以及参考表所用字体的作者 Wojtest。
+
+古代数字 2、10、11 的字形取自《外典》中「不可逆の懐中時計」对应时刻的表盘刻度。
 
 本项目为非官方同人作品，与原作权利方无关联。仓库不包含动画截图、社区原图或第三方字体文件。欢迎提交更正，请注明集数、时间点或公开出处。
 
