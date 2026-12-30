@@ -65,7 +65,9 @@ python build.py
 
 ## 资料与致谢
 
-我们先从动画画面中独立推导出字母对应关系，并发现现文字用顶横标记大写、连续大写共用一条顶横的规律。随后，我们用 [Shadow Expert Files 02 的社区整理](https://www.reddit.com/r/TheEminenceInShadow/comments/1fnhoyo/shadow_expert_files_02_a_language_sheet_and_some/) 与 [kir 的手写对照表](https://forum.gamer.com.tw/Co.php?bsn=48423&sn=428) 逐项校对了破译结果。
+我们先从动画画面中独立推导出字母对应关系，并发现现文字用顶横标记大写、连续大写共用一条顶横的规律。为了验证独立破译得到的主要结论，我们随后对照 [Shadow Expert Files 02 的社区整理](https://www.reddit.com/r/TheEminenceInShadow/comments/1fnhoyo/shadow_expert_files_02_a_language_sheet_and_some/) 与 [kir 的手写对照表](https://forum.gamer.com.tw/Co.php?bsn=48423&sn=428)，逐项核对了字母对应关系和大写规则。
+
+考虑到字体将公开发布，我们还尽可能搜集了不同来源的样本，把尚有疑问的读法和写法放回动画原帧、钟表和怀表等具体场景中交叉核对。我们希望字体中的每一处推断都尽可能符合原作实际呈现的写法。证据仍不足的地方，我们会注明疑点或暂时留空。
 
 感谢社区资料署名的 Oppaikir、Calann、TheYaoiUnicorn，以及参考表所用字体的作者 Wojtest。
 
