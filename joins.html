@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midgar Type · 连笔对照</title><link rel="stylesheet" href="midgar.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12121e;color:#f5efdf;font:15px/1.5 system-ui}main{max-width:1140px;margin:auto;padding:24px}h1{font:32px Georgia;margin:0 0 16px}small,em{color:#d4b582;font:14px system-ui}input,button{font:inherit;color:inherit;background:#242336;border:1px solid #47445e;padding:7px 12px;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{border-color:#dbc497}#word{width:100%;font:21px Georgia;padding:11px}nav,label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}input[type=range]{accent-color:#dcbd8d}section{border:1px solid #393849;border-radius:10px;padding:15px 18px;margin:12px 0}section:first-child{background:#222236;border-color:#bda273}header{display:flex;gap:12px;align-items:center;justify-content:space-between}article{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}article>div{min-width:0;overflow:auto}figure{margin:0;font-size:var(--size,68px);line-height:1.38;white-space:pre;width:max-content;padding:0 5px}article>div:first-child figure{font-family:'Midgar Ancient I'}article>div+div figure{font-family:'Midgar Ancient II'}p{color:#b6b4cb}#modern figure{font-family:'Midgar Modern'}a{color:#d4b582}@media(max-width:760px){article{grid-template-columns:1fr}main{padding:12px}}
+</style>
+<main><h1>Midgar Type　<small>连笔对照　/　v0.1.0</small></h1>
+<input id="word" value="KEIKOKU DEDE" aria-label="试排文字">
+<nav id="examples"></nav>
+<label>字号 <input id="size" type="range" min="32" max="126" value="68"><output id="px"></output>　自定义字距 <input id="gap" type="range" min="-120" max="60" step="2" value="-65"><output id="unit"></output><button id="reset">重置</button></label>
+<div id="compare"></div>
+<section id="modern"><header>现文字 · 大写顶横 <em>原始字距</em></header><article><div><small>当前字体 · 自动连横</small><figure></figure></div><div><small>关闭上下文替换</small><figure style="font-feature-settings:'calt' 0"></figure></div></article></section>
+<p>第一行使用发布版原始字距。下面两行仅在预览中收紧相邻英文字母，空格和数字保持原样。笔画接触的位置随字母组合而变。长行可左右滚动。</p><a href="index.html">返回完整试排</a></main>
+<script>
+const $=id=>document.getElementById(id)
+for(const title of ['当前字体 · 紧排','收紧字距','自定义 · 字距试排']){
+ let row=document.createElement('section')
+ row.innerHTML='<header><strong>'+title+'</strong><em></em></header><article><div><small>古文字 Ⅰ</small><figure></figure></div><div><small>古文字 Ⅱ</small><figure></figure></div></article>'
+ $('compare').append(row)
+}
+function show(){
+ const value=$('word').value,n=+$('gap').value
+ document.documentElement.style.setProperty('--size',$('size').value+'px')
+ $('px').textContent=$('size').value+' px';$('unit').textContent=(n/1000).toFixed(3)+' em'
+ document.querySelectorAll('#compare section').forEach((row,index)=>{
+ const delta=[0,-42,n][index]
+ row.querySelector('em').textContent=(delta/1000).toFixed(3)+' em'
+ for(const f of row.querySelectorAll('figure')){
+ f.textContent=''
+ if(!delta){f.textContent=value;continue}
+ for(const part of value.split(/([a-zA-Z]+)/)){
+ const s=document.createElement('span');s.textContent=part
+ if(/^[a-zA-Z]+$/.test(part)){s.style.letterSpacing=delta/1000+'em';s.style.marginRight=-delta/1000+'em'}
+ f.append(s)
+ }
+ }
+ })
+ document.querySelectorAll('#modern figure').forEach(f=>f.textContent=value)
+}
+for(const t of ['KEIKOKU DEDE','Shadow Garden','I AM ATOMIC','Delta Epsilon','ZYAKKU NERUSON','ABCDEFGHIJKLMNOPQRSTUVWXYZ','1364 12 ⑪⑫']){
+ let b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('word').value=t;show()};$('examples').append(b)
+}
+$('word').oninput=$('size').oninput=$('gap').oninput=show
+$('reset').onclick=()=>{$('size').value=68;$('gap').value=-65;show()}
+show()
+</script></html>

@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>古文字 · 连笔对照</title>
+<style>
+@font-face{font-family:one;src:url(fonts/MidgarAncientI-Regular.woff2)}
+@font-face{font-family:two;src:url(fonts/MidgarAncientII-Regular.woff2)}
+body{background:#10111c;color:#f8eedf;font:16px system-ui;margin:24px auto;width:94%;max-width:1080px}
+h1{font:32px Georgia}small,span{color:#e1be87;font:15px system-ui}
+input,button{color:inherit;background:#222336;border:1px solid #494861;padding:9px;border-radius:6px;margin:4px;font-size:16px}button{cursor:pointer}
+input[type=text]{width:min(90%,540px)}section{background:#1b1c2d;margin:12px 0;padding:18px;border-radius:10px}
+div{font-size:var(--size,68px);line-height:1.45;white-space:pre;overflow-x:auto}section:first-child div{font-family:one}section:last-child div{font-family:two}
+.old{font-feature-settings:'calt' 0;color:#b0acbc}.new{font-feature-settings:'calt' 1}a{color:#e1be87}
+</style><h1>Midgar Type　<small>古文字 · 横笔连接对照</small></h1>
+<input type=text value="KEIKOKU DEDE Shadow Garden"> 字号<input type=range min=30 max=140 value=68><nav></nav>
+<main></main><p>两行字距相同。上行为原字形，下行启用上下文替换。遇到空格或数字会断开。长行可以横向滚动。</p>
+<a href="joins.html">对比压缩字距效果</a>
+<script>
+let [word,size]=document.querySelectorAll('input')
+for(let name of ['古文字 Ⅰ','古文字 Ⅱ'])document.querySelector('main').innerHTML+='<section><span>'+name+'　/　原字形</span><div class=old></div><span>上下文连笔</span><div class=new></div></section>'
+function paint(){document.body.style.setProperty('--size',size.value+'px');document.querySelectorAll('div').forEach(d=>d.textContent=word.value)}
+for(let text of [word.value,'Shadow Garden','KEIKOKU','DEDE DDDD EEEE','I AM ATOMIC','Alpha Beta Delta','ABCDEFGHIJKLM','NOPQRSTUVWXYZ','AAAA 12 BBBB']){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{word.value=text;paint()};document.querySelector('nav').append(b)}
+word.oninput=size.oninput=paint;paint()
+</script>

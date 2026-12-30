@@ -1,0 +1,80 @@
+# Shadow Garden Fonts · 影实文字
+
+**Midgar Type** 是本项目的字体系列。
+
+《想要成为影之实力者！》同人字体。用英文键盘输入，切换现文字与两种古文字。可用于桌面排版和网页展示。
+
+Unofficial fan-made display fonts inspired by *The Eminence in Shadow*. Type Latin letters and digits to display modern or ancient script.
+
+![Midgar Type 三套字体试排](preview.png)
+
+## 破译过程与字形重绘
+
+我从动画画面里找出重复出现的符号，再用人名、词组和数字逐个核对读法。下面两期视频记录了我的破译过程。
+
+- [破译过程 · BV1Y94y1j7KL](https://www.bilibili.com/video/BV1Y94y1j7KL/)
+- [破译过程 · BV1jqyVzhESv](https://www.bilibili.com/video/BV1jqyVzhESv/)
+
+**数字字形主要取自钟表和怀表。** 现文字以动画钟楼的表盘为主，古文字以《外典》的古代怀表为主。表盘上看不清的地方，再用倒计时、数字特写和社区资料交叉核对。例如现文字的 6 参考第 15 集的「1364」，古代的 11 则取怀表 11 点位置的两条短横。
+
+我把核对后的符号逐笔重绘，统一了笔画粗细和圆角。两套古文字保留不同的 E 写法，便于在同一段文字中比较。
+
+## 试用与安装
+
+打开 [古文字连笔对照](context.html) 可切换样词，在相同字距下对照原字形和连笔效果。
+
+![古文字上下文连笔](context.png)
+
+打开 [字距试排](joins.html) 可比较原始字距与两档收紧效果，并检查现文字的大写顶横。
+
+下载本项目并解压，打开 [index.html](index.html) 即可离线试排，无需安装。桌面使用时，打开 [fonts](fonts) 中的 TTF 文件，点击安装，再在应用里选择字体。
+
+| 字体 | 规则 | 下载 |
+| --- | --- | --- |
+| Midgar Modern | 大写带顶横，连续大写自动连横 | [TTF](fonts/MidgarModern-Regular.ttf) · [WOFF2](fonts/MidgarModern-Regular.woff2) |
+| Midgar Ancient I | 紧排，E 在 D 左上加一撇 | [TTF](fonts/MidgarAncientI-Regular.ttf) · [WOFF2](fonts/MidgarAncientI-Regular.woff2) |
+| Midgar Ancient II | 紧排，D 和 E 分别使用独立字形 | [TTF](fonts/MidgarAncientII-Regular.ttf) · [WOFF2](fonts/MidgarAncientII-Regular.woff2) |
+
+试试输入 `Shadow Garden`、`I AM ATOMIC`、`KEIKOKU`、`Delta DEde`、`1364`。
+
+- 覆盖 A–Z、a–z、0–9、空格和 ⑩⑪⑫。输入内容仍是原来的英文和数字，字体只改变显示。中文、标点等由应用的后备字体处理。
+- 输入 `10 11 12` 始终逐位排版。独立符号请复制 `⑩ ⑪ ⑫`（U+2469 至 U+246B）。古代怀表的 12 点被花饰遮挡，两套古文字的 ⑫ 有意留空。
+- 现文字的顶横连接依赖 OpenType 上下文替换（calt）。请保持字距为 0 并开启上下文替换。部分软件只显示逐字顶横。
+- 古文字大小写共用字形。两套均默认启用上下文连笔（calt）。相邻字母有可对齐的横笔时自动接合，空格和数字会断开。关闭 calt 可保留独立字形。古Ⅰ与古Ⅱ是本项目的排版方案，古Ⅰ的撇是人为区分标记。
+- v0.1.0 采用重新绘制的圆端笔画，建议用作标题或较大字号。字形和释读仍可能随新样本修订。
+
+## 网页使用
+
+一起复制 midgar.css 和 fonts 目录，保持相对路径。示例使用 WOFF2。
+
+```html
+<link rel="stylesheet" href="midgar.css">
+<span style="font-family:'Midgar Modern';letter-spacing:0;font-feature-settings:'calt' 1">I AM ATOMIC</span>
+```
+
+## 编辑与构建
+
+在项目根目录执行以下命令（建议 Python 3.11，独立虚拟环境）。
+
+```sh
+python -m pip install -r requirements.txt
+python build.py
+```
+
+在 [strokes.py](strokes.py) 修改笔画。每行首字符是输入键，坐标向右、向下递增，字母主体高度约 80 单位。用空格分隔 x y，斜杠分笔，Q 后填写二次曲线控制点与终点，O 后填写椭圆中心和两个半径。古Ⅰ的 E 由 [build.py](build.py) 从 D 派生。构建会覆盖 fonts 中的六个文件并回读检查映射。刷新试排页查看变化。
+
+## 资料与致谢
+
+字母对应关系和大写规则参考 [Shadow Expert Files 02 的社区整理](https://www.reddit.com/r/TheEminenceInShadow/comments/1fnhoyo/shadow_expert_files_02_a_language_sheet_and_some/) 与 [kir 的手写对照表](https://forum.gamer.com.tw/Co.php?bsn=48423&sn=428)。感谢社区资料署名的 Oppaikir、Calann、TheYaoiUnicorn，以及参考表所用字体的作者 Wojtest。古代 2、10、11 参考《外典》中「不可逆の懐中時計」的表盘刻度，属于本项目的选字依据。
+
+本项目为非官方同人作品，与原作权利方无关联。仓库不包含动画截图、社区原图或第三方字体文件。欢迎提交更正，请注明集数、时间点或公开出处。
+
+## 欢迎补充与制作变体
+
+欢迎在 [Issues](https://github.com/minger-hsxz/Shadow-Garden-Fonts/issues) 补充新符号、纠正读法，或提供古代 12 的清晰样本。请尽量附上集数、时间点或公开出处，以及你判断读法的依据。
+
+也欢迎基于笔画源文件做自己的变体，例如方笔版、手写版或不同的连笔方案。可以直接 Fork，或提交 Pull Request 并附上试排图。发布变体时建议使用独立的字体家族名，方便大家同时安装比较。
+
+## 许可
+
+本项目新绘字体及笔画源文件 strokes.py 使用 [SIL OFL 1.1](OFL.txt)。构建脚本、示例页面与样式使用 [MIT](LICENSE-MIT)。许可仅适用于项目作者有权许可的贡献，不涵盖原作、商标及第三方资料。

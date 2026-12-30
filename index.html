@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midgar Type · 影实文字</title>
+<link rel="stylesheet" href="midgar.css">
+<style>
+body{margin:0;background:#10101b;color:#f8f1e3;font:16px system-ui}main,footer{max-width:980px;margin:auto;padding:32px;box-sizing:border-box}header{display:flex;align-items:center;justify-content:space-between}h1{font:normal 42px Georgia;margin:0}small,b{color:#cfb284;letter-spacing:2px;font-size:13px}input{box-sizing:border-box;background:#232234;color:#ede6fc;border:1px solid #48455b;padding:13px 18px;font:20px Georgia;width:100%;margin:24px 0;border-radius:6px}section{border-top:1px solid #3b374d;padding:18px 0 10px}div{font-size:clamp(32px,4.5vw,49px);line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:0}footer{color:#b9b4c6;padding-top:0}button{cursor:pointer;color:inherit;border:1px solid #565065;background:none;padding:8px;margin:4px}
+</style>
+<main><header><h1>Midgar Type</h1><small>影实文字　/　0.1.0</small></header>
+<input aria-label="英文和数字试排" value="Shadow Garden   I AM ATOMIC   DE   1364   ⑩⑪⑫">
+<section><b>01　MODERN　现文字</b><div style="font-family:'Midgar Modern'"></div></section>
+<section><b>02　ANCIENT I　古文字Ⅰ</b><div style="font-family:'Midgar Ancient I'"></div></section>
+<section><b>03　ANCIENT II　古文字Ⅱ</b><div style="font-family:'Midgar Ancient II'"></div></section></main>
+<footer><a style="color:#cfb284" href="context.html">查看连笔对照</a>　输入英文或数字试排。古文字的 ⑫ 有意留空。<p></p></footer>
+<script>
+const input=document.querySelector('input')
+function render(){document.querySelectorAll('section div').forEach(d=>d.textContent=input.value)}
+input.oninput=render;render()
+for(const text of [input.value,'Delta DEde KEIKOKU','0123456789 10 11 12 ⑩⑪⑫','ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz']){
+ const b=document.createElement('button');b.textContent=text;b.onclick=()=>{input.value=text;render()};document.querySelector('p').append(b)
+}
+</script></html>
