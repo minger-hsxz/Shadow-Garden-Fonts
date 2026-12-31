@@ -1,5 +1,5 @@
 # Midgar Type · 0 at top, 80 at baseline. Each line describes a centerline.
-shared_digits = """0 O13 44 9 13
+shared_digits = """0 O13 44 8 8
 1 0 44 28 44
 2 0 30 26 30 Q26 58 0 58
 3 0 30 28 30 / 11 30 11 43 Q11 59 26 59
