@@ -98,7 +98,7 @@ def build(style, family, tag):
         # Pick a shared horizontal stroke, preferring the lower rail.
         lower = 'abcdefghijklmopqrstuv'
         upper = 'abcfgijmnopqsuvwy'
-        exits = {31:'abcdfgjklmnpstwy',14:'bcfghijlmnopqrvwyz'}
+        exits = {31:'abcdfgjklnpstwy',14:'bcfghijlmnopqrvwyz'}
         if style=='Ancient I':
             # The marked E in Ancient I also ends on the lower stroke.
             exits[31]+='e'
